@@ -21,11 +21,13 @@ const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 // Conecta la base de datos
 connectDB();
 
+
 // 2. CONFIGURACIÓN DE CORS TEMPORAL (para el primer despliegue)
 app.use(cors({
     origin: 'https://panflet.netlify.app', 
     credentials: true
 }));
+
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
