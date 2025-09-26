@@ -1,0 +1,9 @@
+# Archivos de Node
+/node_modules
+
+# Archivos sensibles (¡Evita el error de Stripe!)
+.env
+
+# Archivos de logs y compilación
+npm-debug.log*
+dist/
