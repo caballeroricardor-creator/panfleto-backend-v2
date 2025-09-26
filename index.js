@@ -23,7 +23,7 @@ connectDB();
 
 // 2. CONFIGURACIÓN DE CORS TEMPORAL (para el primer despliegue)
 app.use(cors({
-    origin: '*', // <--- Usamos comodín '*' para que Render funcione al inicio
+    origin: 'https://panflet.netlify.app', 
     credentials: true
 }));
 
