@@ -1,9 +1,10 @@
-// routes/userRoutes.js
+// backend/routes/userRoutes.js
+
 const express = require('express');
 const router = express.Router();
 const { 
   registerUser, 
-  loginUser, 
+  // loginUser, // COMENTADO para la prueba de fuego
   getUserProfile, 
   updateUserProfile, 
   getUsers, 
@@ -13,7 +14,12 @@ const { protect, admin } = require('../middleware/authMiddleware');
 
 // Rutas para el login y registro (públicas)
 router.post('/register', registerUser);
-router.post('/login', loginUser);
+
+// RUTA DE PRUEBA DE FUEGO TEMPORAL
+router.post('/login', (req, res) => {
+    // Si ves este mensaje en la consola, la ruta finalmente funciona en Render.
+    res.status(200).json({ message: 'Login de prueba exitoso en Render' });
+});
 
 // Nueva ruta para obtener todos los usuarios (protegida y para administradores)
 router.get('/admin', protect, admin, getUsers);
